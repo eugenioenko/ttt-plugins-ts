@@ -1,0 +1,28 @@
+{
+  "name": "ttt-plugins-ts",
+  "version": "0.1.0",
+  "description": "TypeScript types and optional JSX for native ttt editor plugins compiled to Lua 5.1",
+  "license": "MIT",
+  "author": "eugenioenko",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eugenioenko/ttt-plugins-ts.git"
+  },
+  "homepage": "https://github.com/eugenioenko/ttt-plugins-ts#readme",
+  "keywords": ["ttt", "plugin", "typescript", "typescript-to-lua", "jsx", "lua"],
+  "types": "host.d.ts",
+  "files": ["host.d.ts", "widgets.d.ts", "jsx.d.ts", "jsx.lua", "tsconfig.json"],
+  "scripts": {
+    "build": "tstl -p tsconfig.build.json",
+    "prepack": "npm run build",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "6.0.2",
+    "typescript-to-lua": "1.37.5"
+  },
+  "dependencies": {
+    "@typescript-to-lua/language-extensions": "1.19.0",
+    "lua-types": "2.15.0"
+  }
+}

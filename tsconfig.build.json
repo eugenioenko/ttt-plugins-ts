@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "strict": true,
+    "module": "CommonJS",
+    "types": ["@typescript-to-lua/language-extensions", "lua-types/5.1"],
+    "rootDir": "src",
+    "outDir": ".",
+    "declaration": true,
+    "noEmitOnError": true
+  },
+  "tstl": {
+    "buildMode": "library",
+    "luaTarget": "5.1",
+    "luaLibImport": "require",
+    "noImplicitSelf": true
+  },
+  "include": ["src"],
+  "exclude": ["node_modules"]
+}

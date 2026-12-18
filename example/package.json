@@ -1,0 +1,12 @@
+{
+  "name": "ttt-counter",
+  "private": true,
+  "scripts": {
+    "build": "tstl -p tsconfig.json"
+  },
+  "devDependencies": {
+    "ttt-plugins-ts": "0.1.0",
+    "typescript": "6.0.2",
+    "typescript-to-lua": "1.37.5"
+  }
+}

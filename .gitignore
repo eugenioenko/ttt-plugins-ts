@@ -1,0 +1,8 @@
+node_modules/
+*.tgz
+/jsx.lua
+/jsx.d.ts
+/widgets.d.ts
+/widgets.lua
+/example/init.lua
+/lualib_bundle.lua

@@ -1,0 +1,58 @@
+name: Test and publish
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/checkout@v7.0.1
+        with:
+          repository: eugenioenko/ttt
+          ref: 4a4913fc58e85be304dc510e24e28e96231cd525
+          path: .host
+          persist-credentials: false
+      - uses: actions/setup-go@v7.1.0
+        with:
+          go-version-file: .host/go.mod
+          cache-dependency-path: .host/go.sum
+      - run: make -C .host build
+      - run: npm ci
+      - run: npm test
+        env:
+          TTT_BIN: ${{ github.workspace }}/.host/bin/ttt
+
+  publish:
+    if: github.event_name == 'release' && !github.event.release.prerelease
+    needs: test
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - name: Check release tag
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      - run: npm publish --access public

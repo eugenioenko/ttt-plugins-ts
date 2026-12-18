@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["ESNext"],
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "ignoreDeprecations": "6.0",
+    "strict": true,
+    "types": ["ttt-plugins-ts"],
+    "jsx": "react",
+    "jsxFactory": "h",
+    "jsxFragmentFactory": "Fragment",
+    "noEmitOnError": true
+  },
+  "tstl": {
+    "luaTarget": "5.1",
+    "noImplicitSelf": true,
+    "noResolvePaths": ["ttt", "ttt.*"],
+    "luaLibImport": "require-minimal",
+    "luaBundle": "init.lua"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "extends": "ttt-plugins-ts/tsconfig.json",
+  "tstl": { "luaBundleEntry": "main.tsx" },
+  "include": ["main.tsx"]
+}
