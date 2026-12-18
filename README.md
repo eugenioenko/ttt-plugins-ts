@@ -43,6 +43,8 @@ TTT_CONFIG_DIR="$(mktemp -d)" ttt --plugin init.lua
 
 Press **Ctrl+P**, search for **Show counter**, and choose **Add one**. The `--plugin` flag grants the permissions in the adjacent manifest without prompting. Use it only with trusted code.
 
+For a larger example, see [PR Review TS](https://github.com/eugenioenko/ttt-plugins/tree/main/pr-review-ts). It uses TypeScript and JSX to display pull requests, review threads, and CI checks. It keeps a copy of the bindings in its own `sdk/` directory.
+
 ## Start a plugin
 
 Install the SDK and compiler as development dependencies in your plugin project.
@@ -86,6 +88,8 @@ Run `npx tstl -p tsconfig.json`. Copy `init.lua` and `plugin.ttt.json` into `~/.
 | `ttt-plugins-ts/jsx` | Import `h` and `view` in TSX files. Import `Fragment` for `<>…</>`. |
 
 For a plugin without JSX, use a `.ts` entry and update both filenames in `tsconfig.json`. The compiler leaves the host modules for ttt to provide at runtime and only bundles the JSX renderer when imported. JSX uses ttt's native widget properties, such as `on_click`. The sandbox has no DOM, React, or Node.js APIs.
+
+If you call TypeScriptToLua from a build script, pass an absolute path to `tstl.transpileProject`, such as `resolve("tsconfig.json")` from `node:path`. This lets the compiler find `jsx.lua` in `node_modules`.
 
 ## Development
 
