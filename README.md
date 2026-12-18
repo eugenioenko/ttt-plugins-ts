@@ -43,7 +43,7 @@ TTT_CONFIG_DIR="$(mktemp -d)" ttt --plugin init.lua
 
 Press **Ctrl+P**, search for **Show counter**, and choose **Add one**. The `--plugin` flag grants the permissions in the adjacent manifest without prompting. Use it only with trusted code.
 
-For a larger example, see [PR Review TS](https://github.com/eugenioenko/ttt-plugins/tree/main/pr-review-ts). It uses TypeScript and JSX to display pull requests, review threads, and CI checks. It keeps a copy of the bindings in its own `sdk/` directory.
+For a larger example, see [PR Review TS](https://github.com/eugenioenko/ttt-plugins/tree/main/pr-review-ts). It uses TypeScript and JSX to display pull requests, review threads, and CI checks.
 
 ## Start a plugin
 

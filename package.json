@@ -1,6 +1,6 @@
 {
   "name": "ttt-plugins-ts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript types and optional JSX for native ttt editor plugins compiled to Lua 5.1",
   "license": "MIT",
   "author": "eugenioenko",
